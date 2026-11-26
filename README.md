@@ -18,12 +18,3 @@ The grammar specifies a strongly-typed, class-based language supporting:
 1. **Lexical Analysis (`<lexer>.l`):** Tokenizes keywords, identifiers, numeric/character/string literals, operators, and punctuation using regular expressions while stripping whitespace and comments.
 2. **Syntax Analysis (`<parser>.y`):** Consumes tokens from `yylex()` via a Bison LALR(1) grammar with a `%union` semantic value stack (`int`, `double`, `char`, `char*`) and validates source files against the BNF rules.
 3. **Sample Input (`input.txt`):** Demonstrates class definitions, nested classes, method invocations, `for` loops, `if-else` branching, `switch` statements, and multi-line comments.
-
-## Repository Structure
-
-├── <lexer>.l      # Flex lexical specification and token rules
-├── <parser>.y     # Bison grammar specification and parser entry point
-├── BNF.txt        # Formal Backus-Naur Form (BNF) language specification
-├── input.txt      # Sample source program used to test the parser
-├── .gitignore
-└── README.md
