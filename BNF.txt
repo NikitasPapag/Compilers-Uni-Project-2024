@@ -1,0 +1,95 @@
+<program> ::= <class_list>
+
+<class_list> ::= <new_class> | <new_class> <class_list>
+
+<new_class> ::= <modifier> "class" <class_name> "{" <opt_variable> <opt_method> <nested_classes> "}"
+
+<class_name> ::= <capital_letter> <identifier_characters>
+
+<opt_variable> ::= <variable> | ""
+<variable> ::= <data_type> <identifier> ";" | <modifier> <data_type> <identifier> ";"
+
+<nested_classes> ::= <new_class> | ""
+
+<identifier> ::= <letter> <identifier_characters> | <underscore> <identifier_characters> 
+<identifier_characters> ::= <identifier_character> | <identifier_character> <identifier_characters>
+<identifier_character> ::= <letter> | <digit> | <underscore>
+
+<modifier> ::= "public" | "private"
+
+<data_type> ::= "int" | "char" | "double" | "boolean" | "String"
+
+<capital_letter> ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+
+<letter> ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z" | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
+
+<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+<special_character> ::= " " | "!" | "#" | "$" | "%" | "&" | "(" | ")" | "*" | "+" | "," | "-" | "." | "/" | ":" | ";" | "<" | "=" | ">" | "?" | "@" | "[" | "\\" | "]" | "^" | "_" | "`" | "{" | "|" | "}" | "~"
+
+<reserved> ::= "int" | "char" | "double" | "boolean" | "String" | "class" | "new" | "return" | "void" | "if" | "else" | "while" | "do" | "for" | "switch" | "case" | "default" | "break" | "true" | "false" | "public" | "private"
+
+<underscore> ::= "_"
+
+<method> ::= <modifier> <return_type> <method_name> "(" <parameter_list> ")" "{" <opt_variable> <statements> "}"
+<opt_method> ::= <method> | ""
+<return_type> ::= <data_type> | "void"
+<method_name> ::= <identifier>
+<parameter_list> ::= "" | <parameter> | <parameter> "," <parameter_list>
+<parameter> ::= <data_type> <identifier>
+
+<statements> ::= <statement> | <statement> <statements>
+<statement> ::= <assign> | <loop_statement> | <control_statement> | <print_statement> | <return_statement> | <break_statement> | <comment>
+
+<assign> ::= <identifier> "=" <expression> ";"
+<expression> ::= <literal> | <identifier> | <method_call> | <object_name> | <arithmetic_expression>
+<literal> ::= <int_value> | <char_value> | <double_value> | <boolean_value> | <string_value>
+
+<method_call> ::= <identifier> "." <method_name> "(" <arguments> ")"
+<arguments> ::= <expression> | <expression> "," <arguments> | ""
+
+<arithmetic_expression> ::= <expression> <arithmetic_operator> <expression>
+<arithmetic_operator> ::= "+" | "-" | "*" | "/"
+
+<int_value> ::= <digit> | <digit> <int_value>
+<char_value> ::= "'" <character> "'"
+<double_value> ::= <digit> <double_digits> "d"
+<double_digits> ::= "." <digit> | <digit> <double_digits>
+<boolean_value> ::= "true" | "false"
+<string_value> ::= "\"" <string_characters> "\""
+<string_characters> ::= <string_character> | <string_character> <string_characters>
+<string_character> ::= <letter> | <digit> | <special_character>
+
+<class_object_creation> ::= <class_name> <object_name> = "new" <class_name> "(" ")"
+
+<member_access> ::= <class_object_creation> "." <class_member_name> ";"
+<object_name> ::= <identifier>
+<class_member_name> ::= <identifier>
+
+<loop_statement> ::= <do_while_loop> | <for_loop>
+<do_while_loop> ::= "do" "{" <statements> "}" "while" "(" <condition> ")" ";"
+<for_loop> ::= "for" "(" <expression> ";" <condition> ";" <expression> ")" "{" <statements> "}"
+<condition> ::= <expression> <comparison_operator> <expression> | <expression> <logical_operator> <expression>
+<comparison_operator> ::= ">" | "<" | "==" | "!="
+<logical_operator> ::= "&&" | "||"
+
+<control_statement> ::= <if_statement> | <switch_statement>
+<if_statement> ::= "if" "(" <condition> ")" "{" <statements> "}" <opt_else_if_statements> <opt_else_statement>
+<opt_else_if_statements> ::= <else_if_statement> | ""
+<else_if_statement> ::= "else if" "(" <condition> ")" "{" <statements> "}" <opt_else_if_statements>
+<opt_else_statement> ::= "else" "{" <statements> "}" | ""
+<switch_statement> ::= "switch" "(" <expression> ")" "{" <case_statements> <opt_default> "}"
+<case_statements> ::= <case_statement> | <case_statement> <case_statements>
+<case_statement> ::= "case" <expression> ":" <statements>
+<opt_default> ::= "default" ":" <statements> | ""
+
+<print_statement> ::= "out.print" "(" <string_value> [ "," <identifier> ] ")" ";"
+<return_statement> ::= "return" ";" | "return" <expression> ";" 
+<break_statement> ::= "break" ";"
+
+<comment> ::= <single_line_comment> | <multi_line_comment>
+<single_line_comment> ::= "//" <comment_characters>
+<multi_line_comment> ::= "/*" <multi_line_comment_characters> "*/"
+<comment_characters> ::= <comment_character> | <comment_character> <comment_characters>
+<comment_character> ::= <letter> | <digit> | <special_character> | " "
+<multi_line_comment_characters> ::= <comment_characters> | "\n"

@@ -1,0 +1,10 @@
+﻿flex__bison.pdf
+*.pdf
+lex.yy.c
+y.tab.c
+y.tab.h
+*.exe
+*.out
+.vscode/
+.DS_Store
+Thumbs.db
